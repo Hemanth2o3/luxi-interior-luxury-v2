@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>LUXI Interior & Construction | Luxury Architecture Chennai</title>
+  <!-- Luxury Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Serif+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-gold: #D4AF37;
+      --secondary-gold: #C9A961;
+      --accent-bronze: #8B7355;
+      --gold-light: #E8D4A8;
+      --charcoal: #1A1A1A;
+      --dark-navy: #0F1419;
+      --ivory: #F5F1E8;
+      --soft-gray: #E8E6E1;
+    }
+    body {
+      font-family: 'DM Serif Display', serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      margin: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(90deg,var(--charcoal) 80%,var(--primary-gold) 100%);
+      box-shadow: 0 8px 32px rgba(212,175,55,.14);
+      padding: 2rem 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      text-decoration: none;
+    }
+    .logo-svg {
+      width: 54px; height: 54px;
+      filter: drop-shadow(0 0 8px rgba(212,175,55,.24));
+      display: block;
+    }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    nav ul {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+      margin: 0;
+    }
+    nav a {
+      color: var(--ivory);
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 1rem;
+      position: relative;
+      transition: color 0.3s;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg,var(--primary-gold),var(--accent-bronze));
+      transform: scaleX(0);
+      transition: transform .3s;
+    }
+    nav a:hover::after {
+      transform: scaleX(1);
+    }
+    nav a:hover, nav a.active { color: var(--primary-gold); }
+
+    .hero {
+      min-height: 660px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 5rem 2vw 2rem 2vw;
+      text-align: center;
+      background: linear-gradient(100deg,rgba(15,20,25,0.72) 60%,rgba(139,115,85,.12)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      color: var(--ivory);
+    }
+    .hero-content { z-index: 2; position: relative; max-width: 850px; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.6rem; font-weight: 400;
+      letter-spacing: 2px; 
+      margin-bottom: 1rem;
+      text-transform: uppercase; 
+    }
+    .hero h2 {
+      font-weight: 500;
+      font-size: 2.2rem;
+      color: var(--primary-gold); 
+      margin-bottom: 1.5rem; 
+      text-transform: uppercase;
+    }
+    .hero .tagline {
+      font-size: 1.1rem; color: var(--gold-light);
+      font-style: italic; margin-bottom: 2rem;
+    }
+    .hero p { font-size: 1.1rem; color: var(--soft-gray); margin-bottom: 2rem; }
+    .button-group { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700; text-transform: uppercase;
+      padding: 15px 44px; font-size: 1rem; border-radius: 4px;
+      transition: box-shadow 0.3s, background 0.3s, color 0.2s, transform 0.2s;
+      box-shadow: 0 4px 32px rgba(212,175,55,0.14);
+      border: none; outline: none; cursor: pointer;
+      display: inline-block; text-decoration: none;
+      letter-spacing: 1px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+      color: var(--charcoal);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--secondary-gold), var(--primary-gold));
+      color: var(--ivory);
+      box-shadow: 0 8px 44px rgba(212,175,55,0.34);
+      transform: scale(1.04);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary-gold);
+      border: 2px solid var(--primary-gold);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-gold);
+      color: var(--dark-navy);
+      box-shadow: 0 6px 32px rgba(212,175,55,0.21);
+      transform: scale(1.04);
+    }
+    /* Portfolio grid and loaded images */
+    .portfolio {
+      background: linear-gradient(to bottom, var(--ivory), var(--soft-gray));
+      padding: 7rem 2vw 4rem 2vw;
+    }
+    .portfolio-title {
+      font-size: 2.3rem;
+      color: var(--charcoal);
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 1.4rem;
+      text-transform: uppercase;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.5rem; max-width: 1200px; margin: 0 auto;
+    }
+    .portfolio-item {
+      background: var(--charcoal);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(212,175,55,0.09);
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+      height: 340px; display: flex; flex-direction: column;
+      justify-content: end;
+    }
+    .portfolio-item img {
+      width: 100%; height: 70%; object-fit: cover;
+      display: block;
+    }
+    .portfolio-item:hover { 
+      transform: translateY(-7px) scale(1.04); box-shadow: 0 20px 60px rgba(212,175,55,0.18); 
+    }
+    .portfolio-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, var(--dark-navy),rgba(15,20,25,0.60),transparent 95%);
+      padding: 2rem 1rem 1.2rem 1rem; color: var(--ivory);
+    }
+    .portfolio-overlay h3 { color: var(--primary-gold); font-size: 1.15rem; font-weight: 700; }
+    .portfolio-overlay p { color: var(--soft-gray); font-size: .96rem; margin: .4rem 0 0 0; }
+    /* More luxury touches: gold underlines, cards */
+    .portfolio-item::after {
+      content: '';
+      display: block;
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 6px;
+      background: linear-gradient(90deg,var(--primary-gold),var(--accent-bronze) 85%);
+      opacity: .5;
+    }
+    /* Responsive */
+    @media (max-width: 820px) {
+      header { flex-direction: column; gap: 12px; padding: 2rem; }
+      .portfolio-grid { gap: 1.2rem; grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <svg class="logo-svg" width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gold" x1="0" y1="0" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#D4AF37"/>
+            <stop offset="1" stop-color="#C9A961"/>
+          </linearGradient>
+        </defs>
+        <rect x="3" y="3" width="48" height="48" rx="12" stroke="url(#gold)" stroke-width="3" fill="none"/>
+        <path d="M18 36L27 18L36 36" stroke="url(#gold)" stroke-width="2" fill="none"/>
+        ircle cx="27" cy="24" r="3" fill="url(#gold)" />
+      </svg>
+      <span class="logo-text">Luxi</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#about" class="active">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact/Lead</a></li>
+      </ul>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Luxury Interior & Construction</h1>
+      <h2>Chennai · Tamil Nadu</h2>
+      <div class="tagline">"Crafted spaces that reflect elegance, comfort, and innovation."</div>
+      <p>Build and design with timeless luxury. Premium interiors, exquisite construction, and contemporary architecture—expertly delivered across Tamil Nadu.</p>
+      <div class="button-group">
+        <a class="btn btn-primary" href="#portfolio">Explore Portfolio</a>
+        <a class="btn btn-secondary" href="#contact">Get a Luxury Quote</a>
+      </div>
+    </div>
+  </section>
+  <section class="portfolio" id="portfolio">
+    <div class="portfolio-title">Showcase Portfolio</div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" alt="Luxury Living Room"/>
+        <div class="portfolio-overlay">
+          <h3>Modern Living Room</h3>
+          <p>Bespoke interiors crafted with premium materials for a luxury atmosphere.</p>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=600&q=80" alt="Elegant Kitchen"/>
+        <div class="portfolio-overlay">
+          <h3>Luxury Kitchen</h3>
+          <p>Minimalist luxury design, combining function, aesthetics, and cutting-edge detail.</p>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=600&q=80" alt="Stylish Marble Bathroom"/>
+        <div class="portfolio-overlay">
+          <h3>Marble Bathroom</h3>
+          <p>Clean, spacious, and designed for rejuvenation with classic luxury elements.</p>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80" alt="Architecture Exterior"/>
+        <div class="portfolio-overlay">
+          <h3>Architectural Facade</h3>
+          <p>Modern lines and opulent textures for an unforgettable exterior impression.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contact" style="padding:5rem 2vw;background:linear-gradient(90deg,var(--soft-gray),var(--gold-light));">
+    <h2 style="font-size:2.2rem;color:var(--primary-gold);text-align:center;text-transform:uppercase;font-weight:600;">Contact & Luxury Quote</h2>
+    <form style="max-width:520px;margin:2rem auto 0 auto;background:var(--ivory);padding:2rem 1.5rem;border-radius:7px;box-shadow:0 6px 24px rgba(212,175,55,.09);display:flex;flex-direction:column;gap:1.4rem;">
+      <input type="text" placeholder="Full Name" required style="font-size:1rem;padding:12px 14px;border-radius:3px;border:2px solid var(--primary-gold);background:var(--soft-gray);"/>
+      <input type="email" placeholder="Email Address" required style="font-size:1rem;padding:12px 14px;border-radius:3px;border:2px solid var(--primary-gold);background:var(--soft-gray);"/>
+      <textarea placeholder="Your requirements (Luxury project details)" rows="4" required style="font-size:1rem;padding:12px 14px;border-radius:3px;border:2px solid var(--primary-gold);background:var(--soft-gray);"></textarea>
+      <button type="submit" class="btn btn-primary" style="width:100%;font-size:1.1rem;">Request Quote</button>
+    </form>
+  </section>
+</body>
+</html>
